@@ -149,6 +149,8 @@ Full writeup on both findings: [`docs/eval-findings.md`](docs/eval-findings.md).
 - **Short utterances in a noisy room can deterministically transcribe as empty.** Matrix-tested on macOS 27: with ambient noise a few times above the quiet floor, a ~1.5s utterance followed by several seconds of room noise inside the fixed 5s window returns empty in every transcription path, while longer utterances filling the window transcribe fine under the same conditions. `listen()`'s retry covers the occasional miss; a persistently empty result in a noisy environment is this, not a bug in the pipeline. Speak a full phrase, or speak closer to the mic.
 - **Voice input records for a fixed 5-second window, not until you stop talking.** A deliberate trade-off after dynamic silence detection proved unreliable in testing (see Voice front-end above) -- a short command still waits the full window, and anything longer than 5 seconds gets cut off.
 
+Found this useful? A star helps other people find the project.
+
 ## License
 
 MIT
