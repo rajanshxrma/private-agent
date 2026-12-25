@@ -6,13 +6,12 @@ tool-calling support (via langchain-apple-foundation-models) but a ~6.6s
 median response; a local MLX-served model responds in ~3.7s for a tool call
 and picks the right tool just as reliably (100% on the same 63-trial task
 set as the on-device eval, 0% hallucinated tool names) -- but its date
-arguments are a real, measured safety problem the on-device path doesn't
-have: 0/36 self-computed relative dates (tomorrow, next week, this weekend,
-etc.) were numerically correct in real testing, and because they're already
-in valid MM/DD/YYYY format, `_dates.py`'s trust check can't catch them the
-way it catches the on-device model's format drift. See docs/eval-findings.md
-for the full numbers and the (partially effective) prompt-level mitigation
-that was tried.
+arguments are a safety problem `_dates.py` can't fully cover: 37 of the 46
+dates it sent in real testing weren't in MM/DD/YYYY, which the trust check
+handles, and a wrong date that is already in valid MM/DD/YYYY format would
+get past that check, since it only catches format drift. See
+docs/eval-findings.md for the full numbers and the (partially effective)
+prompt-level mitigation that was tried.
 
 Given that, the router still sends every tool-needing prompt to the
 on-device backend by default. `run_mlx_tools` exists as a real, tested,

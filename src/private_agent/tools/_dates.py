@@ -3,8 +3,8 @@
 An eval run (scripts/eval_agent.py) found the on-device model sends a
 non-MM/DD/YYYY date on 89% of tool calls that included one -- not just
 "today"/"tomorrow" as plain language, but often a specific YYYY-MM-DD date
-the model computed itself, frequently one that's simply wrong (months or
-years in the past relative to the real system date). The model appears to
+the model computed itself (dates in 2024-2025 were common in a July 2026
+run; whether each one was right wasn't scored). The model appears to
 reason about relative dates from an internal notion of "today" that doesn't
 match the actual current date, and sometimes invents a due date even when
 the request had no date reference at all.

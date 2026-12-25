@@ -158,7 +158,9 @@ def main():
 
     # Format compliance isn't the same as being right -- a self-computed date
     # that happens to already look like MM/DD/YYYY passes _dates.py's own
-    # trust check untouched, so this is measuring what that check can't see.
+    # trust check untouched. This counts every date argument on a template
+    # with a known answer, so an off-format date or a phrase passed through
+    # unchanged counts as wrong here too.
     checked = [t for t in reminder_calendar_trials if t.get("date_value_correct") is not None]
     if checked:
         correct = sum(t["date_value_correct"] for t in checked)

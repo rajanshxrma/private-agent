@@ -15,7 +15,7 @@ def create_reminder(title: str, due_date: str = "") -> str:
     """
     # An eval run found the model can't be trusted to compute its own
     # relative/absolute dates correctly (89% of tool calls with a due_date
-    # sent something other than MM/DD/YYYY, often a specific but wrong
+    # sent something other than MM/DD/YYYY, often its own specific
     # date) -- see _dates.py. Untrustworthy input becomes no due date
     # rather than a silently wrong one.
     raw_due_date = due_date

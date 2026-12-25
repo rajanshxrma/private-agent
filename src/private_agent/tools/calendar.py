@@ -15,8 +15,8 @@ def create_calendar_event(title: str, start_date: str, start_time: str = "09:00"
         start_time: Time in 24-hour HH:MM format, e.g. "14:30". Defaults to 09:00.
     """
     # An eval run found the model frequently computes its own start_date
-    # wrong (see _dates.py) -- unlike a reminder's optional due_date, an
-    # event can't just skip having a date, so an untrustworthy value is a
+    # in a format that can't be trusted (see _dates.py) -- unlike a
+    # reminder's optional due_date, an event can't just skip having a date, so an untrustworthy value is a
     # clear failure asking for a real date rather than a silent guess.
     normalized = normalize_date(start_date)
     if normalized is None:
